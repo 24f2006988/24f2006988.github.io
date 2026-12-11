@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="original" data-mode="standby">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,423 +7,539 @@
 <meta name="description" content="Hrisit Roy — CS undergraduate building real-time detection, retrieval and ML systems. Pondicherry University · IIT Madras.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700;900&family=Shippori+Mincho+B1:wght@800&family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Shippori+Mincho+B1:wght@700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #050505;
-    --panel: #0b0a09;
-    --orange: #ff7a1a;
-    --orange-dim: #8a3d08;
-    --red: #e3242b;
-    --green: #39ff7a;
-    --green-dim: #127a36;
-    --purple: #7d4cdb;
-    --cream: #f2ead8;
-    --grey: #7a756c;
-    --line: rgba(255, 122, 26, .35);
-    --serif: "Shippori Mincho B1", "Noto Serif JP", "Times New Roman", serif;
-    --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-    --cond: "Oswald", "Arial Narrow", sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--bg); color: var(--cream);
-    font-family: var(--mono); font-size: 14px; line-height: 1.6;
-    overflow-x: hidden;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--orange); color: #000; }
+/* =====================================================================
+   THEMES  (original / modern / mono)  ×  ALERT MODES
+   ===================================================================== */
+:root, [data-theme="original"] {
+  --bg: #000; --panel: #070504; --panel2: #0d0906;
+  --acc: #ff8a1f; --acc-dim: #6b3208; --alert: #ff2a1a; --alert-dim: #3a0805;
+  --ok: #4ef08f; --teal: #5ef0c0; --info: #5aa8ff; --ink: #f3e9d6; --mute: #8a8070;
+  --line: rgba(255,138,31,.38); --glow: rgba(255,138,31,.35);
+}
+[data-theme="modern"] {
+  --bg: #06050b; --panel: #0c0a16; --panel2: #12101f;
+  --acc: #a77bff; --acc-dim: #3b2a66; --alert: #ff3d6e; --alert-dim: #3a0a1a;
+  --ok: #9dff5a; --teal: #6ff7d2; --info: #63b3ff; --ink: #ece8ff; --mute: #8580a0;
+  --line: rgba(167,123,255,.35); --glow: rgba(167,123,255,.35);
+}
+[data-theme="mono"] {
+  --bg: #000; --panel: #060606; --panel2: #0c0c0c;
+  --acc: #e8e8e8; --acc-dim: #3a3a3a; --alert: #ffffff; --alert-dim: #1f1f1f;
+  --ok: #e8e8e8; --teal: #bdbdbd; --info: #d0d0d0; --ink: #f2f2f2; --mute: #7a7a7a;
+  --line: rgba(255,255,255,.25); --glow: rgba(255,255,255,.18);
+}
+[data-mode="blue"]     { --acc: #4f8dff; --acc-dim: #16306b; --line: rgba(79,141,255,.4); --glow: rgba(79,141,255,.4); }
+[data-mode="critical"] { --acc: #ff2a1a; --acc-dim: #5a0d07; --line: rgba(255,42,26,.45); --glow: rgba(255,42,26,.45); }
+[data-mode="berserk"]  { --acc: #9dff3a; --acc-dim: #2f5a0d; --alert: #8b4dff; --line: rgba(157,255,58,.4); --glow: rgba(157,255,58,.4); --ok: #9dff3a; }
 
-  /* ---------- global overlays ---------- */
-  .scanlines, .vignette { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
-  .scanlines {
-    background: repeating-linear-gradient(to bottom, rgba(255,255,255,.035) 0 1px, transparent 1px 3px);
-    mix-blend-mode: overlay;
-  }
-  .vignette { background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.75) 100%); }
-  .hexbg {
-    position: fixed; inset: 0; z-index: -1; opacity: .09;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 1 L55 17 L55 48 L28 64 L1 48 L1 17 Z M28 64 L28 97 M1 48 L-27 64 M55 48 L83 64' fill='none' stroke='%23ff7a1a' stroke-width='1'/%3E%3C/svg%3E");
-    background-size: 56px 97px;
-    mask-image: radial-gradient(ellipse at 70% 20%, #000 0%, transparent 70%);
-  }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 13.5px/1.65 "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  overflow-x: hidden; transition: background .3s;
+}
+a { color: inherit; }
+::selection { background: var(--acc); color: #000; }
+.cond { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; }
+.kj { font-family: "Shippori Mincho B1", "Noto Serif JP", serif; font-weight: 800; }
+.scan { position: fixed; inset: 0; pointer-events: none; z-index: 90;
+  background: repeating-linear-gradient(to bottom, rgba(255,255,255,.03) 0 1px, transparent 1px 3px); }
 
-  /* ---------- boot screen ---------- */
-  #boot {
-    position: fixed; inset: 0; z-index: 100; background: #000;
-    display: flex; flex-direction: column; justify-content: center; align-items: center;
-    font-family: var(--mono); color: var(--orange); transition: opacity .5s ease, visibility .5s;
-  }
-  #boot.done { opacity: 0; visibility: hidden; }
-  #boot .log { width: min(560px, 88vw); font-size: 12px; min-height: 9em; white-space: pre-wrap; }
-  #boot .log .ok { color: var(--green); }
-  #boot .big {
-    font-family: var(--serif); font-weight: 800; color: var(--red);
-    font-size: clamp(36px, 8vw, 84px); letter-spacing: .02em; transform: scaleX(.82);
-    margin-top: 18px; opacity: 0; animation: flash .9s steps(2) 1.5s forwards;
-  }
-  #boot .skip { position: absolute; bottom: 20px; font-size: 11px; color: var(--grey); }
-  @keyframes flash { 0%{opacity:0} 20%{opacity:1} 40%{opacity:.2} 60%{opacity:1} 100%{opacity:1} }
+/* =====================================================================
+   NAV
+   ===================================================================== */
+.nav {
+  position: sticky; top: 0; z-index: 60; display: flex; align-items: center; gap: 22px;
+  padding: 0 22px; height: 52px; background: rgba(0,0,0,.9); backdrop-filter: blur(6px);
+  border-bottom: 2px solid var(--acc); box-shadow: 0 2px 22px -6px var(--glow);
+}
+.brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; white-space: nowrap; }
+.brand .kj { color: var(--alert); font-size: 22px; }
+.brand .cond { color: var(--acc); font-size: 26px; font-weight: 800; letter-spacing: .04em; }
+.links { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.links a {
+  font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 16px; letter-spacing: .06em;
+  text-decoration: none; padding: 6px 12px; color: #d8cfc0; border: 1px solid transparent; white-space: nowrap;
+}
+.links a:hover, .links a.on { color: var(--acc); border-color: var(--acc); }
+.spacer { flex: 1; }
+.search {
+  display: flex; align-items: center; gap: 10px; border: 1px solid #333; padding: 6px 10px; width: 260px;
+  color: var(--mute); cursor: pointer; font: 12.5px "JetBrains Mono", monospace; letter-spacing: .08em; background: none;
+}
+.search:hover { border-color: var(--acc); }
+.search kbd { margin-left: auto; border: 1px solid var(--acc-dim); color: var(--acc); padding: 0 5px; font-size: 11px; font-family: inherit; }
+.themes { display: flex; border: 1px solid var(--acc); }
+.themes button {
+  font: 700 13px "Barlow Condensed", sans-serif; letter-spacing: .08em; background: none; color: var(--acc);
+  border: 0; border-right: 1px solid var(--acc-dim); padding: 8px 12px; cursor: pointer; text-transform: uppercase;
+}
+.themes button:last-child { border-right: 0; }
+.themes button.on { background: var(--acc); color: #000; }
 
-  /* ---------- top HUD bar ---------- */
-  header.hud {
-    position: sticky; top: 0; z-index: 40;
-    display: flex; align-items: stretch; justify-content: space-between;
-    background: rgba(5,5,5,.88); backdrop-filter: blur(4px);
-    border-bottom: 1px solid var(--line); font-size: 11px; letter-spacing: .12em;
-  }
-  .hud .id { display: flex; align-items: center; gap: 12px; padding: 10px 18px; border-right: 1px solid var(--line); }
-  .hud .id b { color: var(--orange); font-family: var(--cond); font-size: 15px; letter-spacing: .18em; }
-  .hud .dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; box-shadow: 0 0 8px var(--green); animation: blink 1.4s infinite; }
-  .hud nav { display: flex; overflow-x: auto; scrollbar-width: none; }
-  .hud nav a {
-    text-decoration: none; padding: 10px 14px; color: var(--grey);
-    border-right: 1px solid rgba(255,122,26,.15); white-space: nowrap; transition: .15s;
-  }
-  .hud nav a span { color: var(--orange-dim); margin-right: 6px; }
-  .hud nav a:hover { color: #000; background: var(--orange); }
-  .hud nav a:hover span { color: #000; }
-  .hud .clock { padding: 10px 18px; color: var(--green); border-left: 1px solid var(--line); white-space: nowrap; }
-  @keyframes blink { 50% { opacity: .2; } }
+main { max-width: 1300px; margin: 0 auto; padding: 0 28px; }
 
-  main { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-  section { padding: 90px 0 40px; position: relative; }
+/* =====================================================================
+   HERO
+   ===================================================================== */
+.hero { text-align: center; padding: 90px 0 56px; position: relative; }
+.hero .titles { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 10px 40px; }
+.hero .kj { font-size: clamp(48px, 7.4vw, 98px); line-height: 1; letter-spacing: .02em; color: var(--ink); }
+.hero .en {
+  font-family: "Barlow Condensed", sans-serif; font-weight: 800; color: var(--acc);
+  font-size: clamp(54px, 7.4vw, 96px); line-height: 1; letter-spacing: .02em; text-shadow: 0 0 30px var(--glow);
+}
+.hero .sub { max-width: 720px; margin: 28px auto 30px; color: #cfc5b3; font-size: 15px; letter-spacing: .03em; }
+.hero .sub b { color: var(--acc); font-weight: 500; }
+.hero .roles { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+.tagbox { font: 700 13px "Barlow Condensed", sans-serif; letter-spacing: .12em; padding: 3px 10px; border: 1px solid var(--line); color: var(--mute); text-transform: uppercase; }
+.btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.btn {
+  font: 700 16px "Barlow Condensed", sans-serif; letter-spacing: .1em; text-transform: uppercase; text-decoration: none;
+  padding: 9px 20px; border: 2px solid var(--acc); color: var(--acc); background: none; cursor: pointer; transition: .12s;
+}
+.btn.fill { background: var(--acc); color: #000; box-shadow: 0 0 22px -4px var(--glow); }
+.btn:hover { background: var(--acc); color: #000; }
+.btn.fill:hover { filter: brightness(1.15); }
 
-  /* ---------- reusable bits ---------- */
-  .stripe {
-    height: 14px;
-    background: repeating-linear-gradient(-45deg, var(--orange) 0 14px, #000 14px 28px);
-  }
-  .stripe.red { background: repeating-linear-gradient(-45deg, var(--red) 0 14px, #000 14px 28px); }
-  .label { font-size: 11px; letter-spacing: .25em; color: var(--orange); text-transform: uppercase; }
-  .jp { font-family: "Noto Serif JP", serif; font-weight: 700; }
-  .sec-head { display: grid; grid-template-columns: auto 1fr; gap: 0 22px; align-items: end; margin-bottom: 36px; }
-  .sec-head .num {
-    grid-row: span 2; font-family: var(--cond); font-weight: 700; font-size: 88px; line-height: .8;
-    color: transparent; -webkit-text-stroke: 1px var(--orange);
-  }
-  .sec-head h2 {
-    margin: 0; font-family: var(--serif); font-weight: 800; font-size: clamp(34px, 5vw, 58px);
-    line-height: 1; letter-spacing: .01em; transform-origin: left; transform: scaleX(.86);
-    color: var(--cream);
-  }
-  .sec-head .sub { display: flex; gap: 14px; align-items: center; border-top: 1px solid var(--line); padding-top: 6px; margin-top: 8px; }
-  .sec-head .sub .jp { color: var(--red); font-size: 14px; }
-  .panel {
-    background: linear-gradient(180deg, rgba(255,122,26,.05), transparent 40%), var(--panel);
-    border: 1px solid var(--line); position: relative;
-    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
-  }
-  .panel::before { /* corner tick */
-    content: ""; position: absolute; top: 0; right: 0; width: 31px; height: 1px; background: var(--orange);
-    transform-origin: right; transform: rotate(45deg) translate(-2px, 0); top: 11px; right: -4px;
-  }
-  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
-  .reveal.in { opacity: 1; transform: none; }
+/* =====================================================================
+   PANELS
+   ===================================================================== */
+.panel { border: 1px solid var(--line); background: var(--panel); position: relative; }
+.phead {
+  display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-bottom: 1px solid var(--line);
+  font: 700 15px "Barlow Condensed", sans-serif; letter-spacing: .1em; color: var(--acc); text-transform: uppercase;
+}
+.phead .kjs { font-family: "Shippori Mincho B1", serif; font-weight: 800; letter-spacing: .04em; }
+.phead .r { margin-left: auto; color: var(--acc); text-decoration: none; white-space: nowrap; }
+.phead a.r:hover { text-decoration: underline; }
+.grid { display: grid; gap: 18px; margin-bottom: 18px; }
+.two { grid-template-columns: 1fr 1fr; }
 
-  /* ---------- hero ---------- */
-  .hero { min-height: calc(100vh - 42px); display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: center; padding-top: 50px; }
-  .hero .warn {
-    display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--red); color: var(--red);
-    padding: 4px 12px; font-size: 11px; letter-spacing: .3em; margin-bottom: 26px; animation: blink 2.2s infinite;
-  }
-  .hero h1 {
-    margin: 0; font-family: var(--serif); font-weight: 800; line-height: .86;
-    font-size: clamp(64px, 11vw, 150px); transform-origin: left; transform: scaleX(.8);
-    letter-spacing: -.01em; text-shadow: 0 0 40px rgba(255,122,26,.15);
-  }
-  .hero h1 .l2 { color: var(--orange); display: block; }
-  .hero .kata { font-size: clamp(18px, 2.4vw, 26px); color: var(--red); letter-spacing: .3em; margin: 14px 0 26px; }
-  .hero .role { font-family: var(--cond); font-size: 18px; letter-spacing: .2em; text-transform: uppercase; color: var(--cream); border-left: 4px solid var(--orange); padding-left: 14px; }
-  .hero p.summary { color: #cfc6b4; max-width: 620px; margin: 24px 0 30px; }
-  .hero p.summary b { color: var(--orange); font-weight: 500; }
-  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn {
-    font-family: var(--cond); text-transform: uppercase; letter-spacing: .2em; font-size: 14px; text-decoration: none;
-    padding: 12px 22px; border: 1px solid var(--orange); color: var(--orange); position: relative; transition: .15s;
-    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
-  }
-  .btn:hover, .btn.fill { background: var(--orange); color: #000; }
-  .btn.fill:hover { background: var(--red); border-color: var(--red); color: #fff; }
+/* ---------- command deck ---------- */
+.deck { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 26px; padding: 12px 18px; margin-bottom: 18px; }
+.deck .kj { color: var(--acc); font-size: 26px; }
+.deck .unit { font: 700 17px "Barlow Condensed", sans-serif; letter-spacing: .08em; }
+.modes { margin-left: auto; display: flex; border: 1px solid var(--acc); flex-wrap: wrap; }
+.modes button {
+  font: 700 14px "Barlow Condensed", sans-serif; letter-spacing: .08em; text-transform: uppercase; background: none;
+  border: 0; border-right: 1px solid var(--acc); padding: 6px 14px; cursor: pointer; color: var(--acc);
+}
+.modes button:last-child { border-right: 0; }
+.modes button.on { background: var(--acc); color: #000; }
+.modes button[data-m="critical"] { color: var(--alert); }
+.modes button[data-m="critical"].on { background: var(--alert); color: #000; }
+.emerg {
+  font: 700 16px "Barlow Condensed", sans-serif; letter-spacing: .12em; padding: 9px 20px; border: 0; cursor: pointer;
+  background: var(--alert); color: #3a0400; box-shadow: 0 0 22px -2px var(--alert);
+}
+.emerg:hover { color: #fff; }
 
-  .status { padding: 22px 24px 26px; font-size: 12px; }
-  .status h3 { margin: 0 0 14px; font-family: var(--cond); font-weight: 500; letter-spacing: .25em; color: var(--orange); font-size: 13px; display: flex; justify-content: space-between; }
-  .status h3 em { font-style: normal; color: var(--green); }
-  .status dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 7px 18px; }
-  .status dt { color: var(--grey); letter-spacing: .12em; }
-  .status dd { margin: 0; color: var(--cream); text-align: right; }
-  .status dd.g { color: var(--green); }
-  .wave { margin-top: 18px; height: 60px; border-top: 1px solid rgba(255,122,26,.2); border-bottom: 1px solid rgba(255,122,26,.2); position: relative; overflow: hidden; }
-  .wave svg { position: absolute; inset: 0; width: 200%; height: 100%; animation: slide 4s linear infinite; }
-  .wave .cap { position: absolute; top: 3px; left: 4px; font-size: 9px; color: var(--grey); letter-spacing: .2em; }
-  @keyframes slide { to { transform: translateX(-50%); } }
+/* ---------- 7-seg timer ---------- */
+.timer { border: 2px solid var(--alert); background: #000; display: grid; grid-template-columns: 1fr 190px; gap: 18px; padding: 30px 16px 16px; position: relative; align-content: center; }
+.timer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 12px; background: var(--alert); }
+.timer .lbl { grid-column: 1 / -1; display: flex; gap: 30px; flex-wrap: wrap; align-items: baseline; order: -1; margin-bottom: -6px; }
+.timer .lbl .kj { color: var(--alert); font-size: 20px; }
+.timer .lbl .cond { color: var(--alert); font-weight: 700; font-size: 16px; letter-spacing: .1em; }
+.seg { display: flex; align-items: center; gap: 4px; transform: skewX(-7deg); }
+.seg svg { height: 140px; width: auto; display: block; }
+.seg svg polygon { fill: var(--alert-dim); transition: fill .08s; }
+.seg svg polygon.on { fill: var(--alert); filter: drop-shadow(0 0 6px var(--alert)); }
+.seg .colon { display: flex; flex-direction: column; gap: 36px; padding: 0 4px; }
+.seg .colon i { width: 13px; height: 13px; background: var(--alert); box-shadow: 0 0 8px var(--alert); }
+.seg .small svg { height: 100px; }
+.seg .small { align-self: flex-end; }
+.speed { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; border: 3px solid var(--alert); padding: 4px; margin-top: 16px; }
+.speed div { border: 1px solid var(--alert-dim); text-align: center; font: 700 12px "Barlow Condensed", sans-serif; letter-spacing: .06em; color: var(--alert); padding: 6px 2px 10px; position: relative; opacity: .45; }
+.speed div.on { opacity: 1; }
+.speed div.on::after { content: ""; position: absolute; left: 3px; right: 3px; bottom: 2px; height: 4px; background: var(--alert); }
+.sidebox { display: flex; flex-direction: column; gap: 10px; }
+.pbox { border: 2px solid var(--alert); padding: 6px 10px; position: relative; overflow: hidden; color: var(--alert); }
+.pbox .kj { font-size: 34px; line-height: 1.05; display: block; }
+.pbox small { font: 600 13px "Barlow Condensed", sans-serif; letter-spacing: .14em; }
+.pbox.str::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 56px; background: repeating-linear-gradient(-45deg, var(--alert) 0 9px, transparent 9px 18px); }
+.pbox.mid .kj { font-size: 17px; }
+.pbox.mid small { font-size: 10.5px; display: block; }
+.pbox.off { border-color: var(--alert-dim); color: color-mix(in srgb, var(--alert) 30%, #000); border-width: 1px; }
 
-  /* ---------- battle record (achievements) ---------- */
-  .records { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .record { padding: 0 0 22px; }
-  .record .tag { display: flex; justify-content: space-between; padding: 8px 16px; font-size: 11px; letter-spacing: .2em; color: #000; background: var(--orange); }
-  .record.win .tag { background: var(--red); color: #fff; }
-  .record .big { font-family: var(--cond); font-weight: 700; font-size: 54px; line-height: 1; padding: 20px 18px 4px; color: var(--cream); }
-  .record .big small { font-size: 16px; color: var(--orange); letter-spacing: .1em; margin-left: 6px; }
-  .record h4 { margin: 6px 18px 8px; font-family: var(--serif); font-weight: 800; font-size: 21px; line-height: 1.15; }
-  .record p { margin: 0 18px; color: #b5ad9c; font-size: 12.5px; }
+/* ---------- stat cards ---------- */
+.stats { grid-template-columns: 1fr 1fr; margin: 0; }
+.stat { padding: 18px 20px 16px; min-height: 150px; display: flex; flex-direction: column; }
+.stat .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.stat .k { font: 700 15px "Barlow Condensed", sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.stat .top .kj { color: var(--acc); font-size: 15px; white-space: nowrap; }
+.stat .badge { font: 700 13px "Barlow Condensed", sans-serif; letter-spacing: .08em; padding: 1px 9px; border: 1px solid var(--info); color: var(--info); background: rgba(90,168,255,.08); white-space: nowrap; }
+.stat .v { font: 800 54px/1 "Barlow Condensed", sans-serif; margin: 20px 0 14px; letter-spacing: .01em; }
+.stat .v small { font-size: 24px; color: var(--mute); margin-left: 4px; text-shadow: none; }
+.stat .f { font-size: 11.5px; letter-spacing: .1em; color: #b9b0a0; margin-top: auto; text-transform: uppercase; }
+.c-ok { color: var(--ok); text-shadow: 0 0 18px color-mix(in srgb, var(--ok) 40%, transparent); }
+.c-acc { color: var(--acc); text-shadow: 0 0 18px var(--glow); }
+.c-info { color: var(--info); }
+.c-ink { color: var(--ink); }
 
-  /* ---------- episodes (projects) ---------- */
-  .episode { display: grid; grid-template-columns: 340px 1fr; margin-bottom: 26px; }
-  .episode .card {
-    background: #000; border-right: 1px solid var(--line); padding: 28px 26px; display: flex; flex-direction: column; justify-content: space-between;
-    min-height: 300px;
-  }
-  .episode .ep { font-family: var(--serif); font-weight: 800; font-size: 20px; color: var(--cream); letter-spacing: .04em; }
-  .episode .ep b { font-size: 46px; display: block; line-height: 1; margin-top: 4px; transform-origin: left; transform: scaleX(.82); }
-  .episode .card .t { font-family: var(--serif); font-weight: 800; font-size: 40px; line-height: .95; transform-origin: left; transform: scaleX(.8); margin: 18px 0 10px; }
-  .episode .card .t a { text-decoration: none; }
-  .episode .card .t a:hover { color: var(--orange); }
-  .episode .card .jp { color: var(--red); font-size: 13px; letter-spacing: .2em; }
-  .episode .card .meta { font-size: 11px; color: var(--grey); letter-spacing: .14em; margin-top: 16px; }
-  .episode .card .meta .flag { color: var(--green); }
-  .episode .body { padding: 26px 30px 24px; }
-  .episode .tagline { font-family: var(--cond); font-size: 18px; letter-spacing: .06em; color: var(--orange); margin: 0 0 14px; text-transform: uppercase; }
-  .episode ul { margin: 0 0 18px; padding: 0; list-style: none; }
-  .episode li { position: relative; padding-left: 22px; margin-bottom: 9px; color: #d3cab8; font-size: 13px; }
-  .episode li::before { content: "▶"; position: absolute; left: 0; color: var(--orange); font-size: 9px; top: 4px; }
-  .episode li b { color: var(--cream); font-weight: 500; }
-  .readouts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-  .readout { border: 1px solid var(--green-dim); padding: 6px 12px; min-width: 110px; }
-  .readout .v { font-family: var(--cond); font-size: 22px; color: var(--green); line-height: 1.1; text-shadow: 0 0 10px rgba(57,255,122,.35); }
-  .readout .k { font-size: 9.5px; color: var(--grey); letter-spacing: .16em; text-transform: uppercase; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { font-size: 10.5px; letter-spacing: .08em; border: 1px solid rgba(242,234,216,.18); padding: 2px 8px; color: #a9a190; }
+/* ---------- synapse connectors (skills) ---------- */
+.synapse { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; }
+.syn-row { display: flex; gap: 10px; align-items: center; }
+.syn-row .code { flex: 0 0 78px; font: 700 14px/1.1 "Barlow Condensed", sans-serif; color: var(--ink); letter-spacing: .04em; border-left: 3px solid var(--acc); padding-left: 8px; }
+.syn-row .code small { display: block; color: var(--mute); font-size: 11px; }
+.syn-row .bars { flex: 1; display: flex; flex-wrap: wrap; gap: 6px 4px; padding-left: 8px; }
+.bar {
+  transform: skewX(-28deg); padding: 3px 13px; font: 700 13px "Barlow Condensed", sans-serif; letter-spacing: .04em;
+  background: var(--teal); color: #041a12; transition: .12s; border-left: 6px solid color-mix(in srgb, var(--teal) 45%, #000);
+}
+.bar > span { display: inline-block; transform: skewX(28deg); }
+.bar.r { background: var(--alert); color: #1a0200; border-left-color: color-mix(in srgb, var(--alert) 45%, #000); }
+.bar.o { background: var(--acc); color: #1a0a00; border-left-color: color-mix(in srgb, var(--acc) 45%, #000); }
+.bar:hover { background: var(--ink); color: #000; }
 
-  /* ---------- MAGI ---------- */
-  .magi { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; margin-bottom: 34px; position: relative; }
-  .magi .unit { padding: 22px 22px 20px; border: 1px solid var(--line); margin: -0.5px; background: var(--panel); position: relative; }
-  .magi .unit .n { font-family: var(--cond); font-weight: 700; font-size: 22px; letter-spacing: .14em; }
-  .magi .unit .n small { font-size: 12px; color: var(--grey); margin-left: 6px; letter-spacing: .2em; }
-  .magi .unit .v {
-    position: absolute; top: 18px; right: 18px; font-family: "Noto Serif JP", serif; font-weight: 900; font-size: 20px;
-    color: #000; background: var(--green); padding: 2px 10px; box-shadow: 0 0 18px rgba(57,255,122,.4);
-  }
-  .magi .unit ul { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .magi .unit li { font-size: 12px; padding: 3px 9px; background: rgba(255,122,26,.08); border-left: 2px solid var(--orange); color: #ddd3bf; }
-  .magi-verdict { text-align: center; font-size: 11px; letter-spacing: .3em; color: var(--green); margin: -18px 0 34px; }
-  .modules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .module { padding: 18px 22px 20px; }
-  .module h4 { margin: 0 0 10px; font-family: var(--cond); font-weight: 500; letter-spacing: .2em; color: var(--orange); font-size: 14px; text-transform: uppercase; display: flex; justify-content: space-between; }
-  .module h4 span { color: var(--grey); font-size: 11px; }
-  .module p { margin: 0; color: #c9c0ae; font-size: 12.5px; }
+/* ---------- A.T. field monitor ---------- */
+.hazard { margin: 16px 18px 0; display: flex; align-items: center; height: 46px; border: 2px solid var(--acc);
+  background: repeating-linear-gradient(-45deg, var(--acc) 0 12px, #1a0d02 12px 24px); }
+.hazard .kj { margin: 0 auto; background: #120700; border: 2px solid var(--acc); color: var(--acc); font-size: 22px; padding: 0 18px; letter-spacing: .1em; }
+.atf { display: grid; grid-template-columns: 170px 1fr; gap: 20px; padding: 16px 18px 18px; align-items: center; }
+.atf svg { width: 100%; height: auto; }
+.atf svg .ring { fill: none; stroke: var(--acc); animation: pulse 2.6s ease-out infinite; transform-origin: 90px 90px; }
+.atf svg .ring.r2 { animation-delay: .85s; }
+.atf svg .ring.r3 { animation-delay: 1.7s; }
+@keyframes pulse { from { transform: scale(.2); opacity: 1; } to { transform: scale(1); opacity: 0; } }
+.tgt { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+.tgt:last-child { border-bottom: 0; }
+.tgt .n { font: 700 19px "Barlow Condensed", sans-serif; letter-spacing: .03em; }
+.tgt .s { font: 700 13px "Barlow Condensed", sans-serif; letter-spacing: .1em; padding: 1px 8px; align-self: center; white-space: nowrap; }
+.tgt .s.win { background: var(--alert); color: #000; }
+.tgt .s.ok { border: 1px solid var(--ok); color: var(--ok); }
+.tgt .d { grid-column: 1 / -1; color: #b5ac9b; font-size: 12px; }
 
-  /* ---------- training (education) ---------- */
-  .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 26px; }
-  .edu .panel { padding: 22px 24px; }
-  .edu .yr { font-size: 11px; letter-spacing: .2em; color: var(--grey); }
-  .edu h4 { font-family: var(--serif); font-weight: 800; font-size: 26px; margin: 6px 0 4px; line-height: 1.1; }
-  .edu .deg { color: #cfc6b4; font-size: 13px; }
-  .gauge { margin-top: 16px; }
-  .gauge .bar { height: 10px; border: 1px solid var(--orange-dim); position: relative; background: repeating-linear-gradient(90deg, transparent 0 9px, rgba(255,122,26,.15) 9px 10px); }
-  .gauge .bar i { position: absolute; inset: 0 auto 0 0; background: var(--orange); width: 0; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
-  .gauge .lab { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .14em; margin-top: 6px; color: var(--grey); }
-  .gauge .lab b { color: var(--orange); font-family: var(--cond); font-size: 18px; letter-spacing: .05em; }
-  .certs { padding: 8px 0; }
-  .cert { display: grid; grid-template-columns: 170px 1fr; gap: 18px; padding: 14px 24px; border-bottom: 1px dashed rgba(255,122,26,.2); font-size: 13px; }
-  .cert:last-child { border-bottom: 0; }
-  .cert .who { color: var(--orange); letter-spacing: .14em; font-size: 11px; padding-top: 2px; }
-  .cert a { color: var(--cream); text-decoration-color: var(--orange); text-underline-offset: 3px; }
-  .cert .d { color: #b5ad9c; }
+/* =====================================================================
+   SECTIONS
+   ===================================================================== */
+section.sec { padding: 70px 0 10px; }
+.shead { display: flex; align-items: baseline; gap: 22px; flex-wrap: wrap; border-bottom: 2px solid var(--acc); padding-bottom: 8px; margin-bottom: 22px; }
+.shead .num { font: 800 22px "Barlow Condensed", sans-serif; color: #000; background: var(--acc); padding: 0 10px; align-self: center; }
+.shead h2 { margin: 0; font: 800 clamp(38px, 5vw, 58px)/1 "Barlow Condensed", sans-serif; letter-spacing: .02em; }
+.shead .kj { color: var(--acc); font-size: clamp(26px, 3.4vw, 38px); }
+.shead .note { margin-left: auto; font-size: 11px; letter-spacing: .2em; color: var(--mute); text-transform: uppercase; }
 
-  /* ---------- contact ---------- */
-  .contact { text-align: center; padding-bottom: 80px; }
-  .contact .call {
-    font-family: var(--serif); font-weight: 800; font-size: clamp(44px, 8vw, 104px); line-height: .9; margin: 10px 0 8px;
-    transform: scaleX(.82);
-  }
-  .contact .call span { color: var(--red); }
-  .contact .jp { color: var(--orange); letter-spacing: .4em; }
-  .contact .lines { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 38px 0 0; }
-  .contact .lines a {
-    text-decoration: none; border: 1px solid var(--line); padding: 14px 22px; min-width: 190px; text-align: left; transition: .15s; background: var(--panel);
-  }
-  .contact .lines a small { display: block; font-size: 10px; color: var(--grey); letter-spacing: .25em; }
-  .contact .lines a span { font-family: var(--cond); font-size: 17px; letter-spacing: .08em; }
-  .contact .lines a:hover { border-color: var(--orange); background: var(--orange); color: #000; }
-  .contact .lines a:hover small { color: #000; }
+/* ---------- episodes ---------- */
+.ep { margin-bottom: 18px; }
+.ep .phead .epn { color: #000; background: var(--acc); padding: 0 8px; }
+.ep-body { display: grid; grid-template-columns: 320px 1fr; }
+.ep-card { border-right: 1px solid var(--line); padding: 22px 22px 20px; display: flex; flex-direction: column; background: var(--panel2); }
+.ep-card .t { font: 800 44px/0.95 "Barlow Condensed", sans-serif; letter-spacing: .01em; text-transform: uppercase; }
+.ep-card .t a { text-decoration: none; }
+.ep-card .t a:hover { color: var(--acc); }
+.ep-card .kj { color: var(--alert); font-size: 22px; margin: 10px 0 14px; }
+.ep-card .tagline { color: #cfc5b3; font-size: 12.5px; }
+.ep-card .meta { margin-top: auto; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 6px; }
+.ep-main { padding: 20px 24px 20px; }
+.ep-head { padding-bottom: 14px; }
+.ep-head .t { font: 800 40px/0.95 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+.ep-head .t a { text-decoration: none; } .ep-head .t a:hover { color: var(--acc); }
+.ep-head .tagline { color: #cfc5b3; font-size: 12.5px; margin-top: 6px; }
+.readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 16px; }
+.ro { border: 1px solid var(--line); padding: 8px 12px 6px; background: #000; }
+.ro .v { font: 800 30px/1 "Barlow Condensed", sans-serif; }
+.ro .k { font-size: 10px; letter-spacing: .14em; color: var(--mute); text-transform: uppercase; margin-top: 4px; }
+.ep ul { list-style: none; margin: 0 0 14px; padding: 0; }
+.ep li { position: relative; padding-left: 20px; margin-bottom: 8px; color: #d3cab8; font-size: 13px; }
+.ep li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 7px; height: 7px; background: var(--acc); transform: rotate(45deg); }
+.ep li b { color: var(--ink); font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { font-size: 10.5px; padding: 1px 8px; border: 1px solid rgba(255,255,255,.16); color: #a9a190; letter-spacing: .05em; }
 
-  footer { border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 16px 24px; font-size: 10.5px; letter-spacing: .2em; color: var(--grey); }
-  footer b { color: var(--orange); font-weight: 400; }
+/* ---------- MAGI ---------- */
+.magi { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+.mu { padding: 0 0 18px; }
+.mu .phead .v { margin-left: auto; color: #000; background: var(--ok); padding: 0 10px; font-family: "Shippori Mincho B1", serif; font-size: 18px; box-shadow: 0 0 16px -2px var(--ok); }
+.mu .desc { padding: 14px 18px 0; color: #cfc5b3; font-size: 12.5px; }
+.verdict { margin: 16px 0 0; text-align: center; font: 700 16px "Barlow Condensed", sans-serif; letter-spacing: .3em; color: var(--ok); border: 1px solid var(--ok); padding: 6px; background: color-mix(in srgb, var(--ok) 6%, transparent); }
 
-  /* glitch hover for big serif titles */
-  .glitch:hover { animation: glitch .35s steps(2) 1; }
-  @keyframes glitch {
-    0% { text-shadow: 2px 0 var(--red), -2px 0 var(--green); }
-    50% { text-shadow: -3px 0 var(--red), 3px 0 var(--purple); }
-    100% { text-shadow: none; }
-  }
+/* ---------- training ---------- */
+.edu .body { padding: 18px 20px 20px; }
+.edu h3 { margin: 0 0 2px; font: 800 30px/1.05 "Barlow Condensed", sans-serif; letter-spacing: .02em; }
+.edu .deg { color: #cfc5b3; font-size: 13px; }
+.gauge { margin-top: 18px; }
+.gauge .track { height: 22px; border: 1px solid var(--acc); padding: 3px; display: grid; grid-template-columns: repeat(40, 1fr); gap: 2px; }
+.gauge .track i { background: var(--acc-dim); opacity: .45; }
+.gauge .track i.on { background: var(--acc); opacity: 1; box-shadow: 0 0 6px var(--glow); }
+.gauge .lab { display: flex; justify-content: space-between; align-items: baseline; margin-top: 6px; font-size: 11px; letter-spacing: .16em; color: var(--mute); }
+.gauge .lab b { font: 800 24px/1 "Barlow Condensed", sans-serif; color: var(--acc); letter-spacing: .02em; }
+.certs .row { display: grid; grid-template-columns: 180px 1fr; gap: 16px; padding: 12px 20px; border-bottom: 1px dashed var(--line); }
+.certs .row:last-child { border-bottom: 0; }
+.certs .who { font: 700 15px "Barlow Condensed", sans-serif; color: var(--acc); letter-spacing: .1em; }
+.certs .d { color: #b9b0a0; font-size: 12.5px; }
+.certs a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: var(--acc); }
 
-  @media (max-width: 920px) {
-    .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 40px; }
-    .records, .magi, .modules, .edu { grid-template-columns: 1fr; }
-    .episode { grid-template-columns: 1fr; }
-    .episode .card { min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
-    .cert { grid-template-columns: 1fr; gap: 4px; }
-    .hud .clock, .hud .id span { display: none; }
-    .sec-head .num { font-size: 60px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .reveal { opacity: 1; transform: none; }
-    #boot { display: none; }
-  }
+/* ---------- contact ---------- */
+.contact { text-align: center; padding: 90px 0 90px; }
+.contact .kj { font-size: clamp(44px, 7vw, 86px); line-height: 1; }
+.contact .en { font: 800 clamp(40px, 6vw, 76px)/1 "Barlow Condensed", sans-serif; color: var(--acc); margin-top: 8px; text-shadow: 0 0 30px var(--glow); }
+.contact .lines { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 40px; text-align: left; }
+.contact .lines a { text-decoration: none; border: 1px solid var(--line); background: var(--panel); padding: 12px 16px; transition: .12s; }
+.contact .lines a small { display: block; font: 700 12px "Barlow Condensed", sans-serif; letter-spacing: .2em; color: var(--mute); }
+.contact .lines a span { font: 700 20px "Barlow Condensed", sans-serif; letter-spacing: .04em; }
+.contact .lines a:hover { background: var(--acc); color: #000; border-color: var(--acc); }
+.contact .lines a:hover small { color: #000; }
+footer { border-top: 2px solid var(--acc); padding: 14px 28px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font: 700 13px "Barlow Condensed", sans-serif; letter-spacing: .16em; color: var(--mute); }
+footer b { color: var(--acc); }
+
+/* =====================================================================
+   EMERGENCY + PALETTE
+   ===================================================================== */
+#alarm { position: fixed; inset: 0; z-index: 80; pointer-events: none; display: none; }
+#alarm::before { content: ""; position: absolute; inset: 0; border: 10px solid var(--alert); animation: flash 1s steps(2) infinite; box-shadow: inset 0 0 120px rgba(255,42,26,.45); }
+#alarm .box {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: auto;
+  background: #000; border: 3px solid var(--alert); text-align: center; padding: 26px 34px 24px; width: min(520px, 90vw);
+  box-shadow: 0 0 60px -10px var(--alert); overflow: hidden;
+}
+#alarm .box .stripes { height: 16px; margin: -26px -34px 20px; background: repeating-linear-gradient(-45deg, var(--alert) 0 12px, #000 12px 24px); }
+#alarm .box .kj { color: var(--alert); font-size: 56px; line-height: 1; animation: flash .8s steps(2) infinite; }
+#alarm .box .cond { color: var(--alert); font-weight: 800; font-size: 30px; letter-spacing: .12em; margin: 6px 0 12px; }
+#alarm .box p { color: #ddd; margin: 0 0 18px; }
+body.emergency #alarm { display: block; }
+@keyframes flash { 50% { opacity: .25; } }
+
+#pal { position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,.7); display: none; align-items: flex-start; justify-content: center; padding-top: 12vh; }
+#pal.open { display: flex; }
+#pal .box { width: min(560px, 92vw); background: #000; border: 1px solid var(--acc); box-shadow: 0 0 40px -8px var(--glow); }
+#pal input { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--ink); font: 15px "JetBrains Mono", monospace; padding: 14px 16px; outline: none; }
+#pal ul { list-style: none; margin: 0; padding: 6px 0; max-height: 50vh; overflow: auto; }
+#pal li { padding: 8px 16px; display: flex; justify-content: space-between; cursor: pointer; }
+#pal li small { color: var(--mute); letter-spacing: .14em; font-size: 10.5px; }
+#pal li.sel { background: var(--acc); color: #000; }
+#pal li.sel small { color: #000; }
+
+/* reveal */
+.rv { opacity: 0; transform: translateY(14px); transition: opacity .5s, transform .5s; }
+.rv.in { opacity: 1; transform: none; }
+
+@media (max-width: 1180px) {
+  .search { width: auto; } .search .t { display: none; }
+  .seg svg { height: 110px; } .seg .small svg { height: 80px; } .seg .colon { gap: 28px; }
+}
+@media (max-width: 960px) {
+  .links { display: none; }
+  .two, .stats, .magi { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .timer { grid-template-columns: 1fr; }
+  .ep-body { grid-template-columns: 1fr; } .ep-card { border-right: 0; border-bottom: 1px solid var(--line); }
+  .atf { grid-template-columns: 1fr; } .atf svg { max-width: 150px; margin: 0 auto; }
+  .certs .row { grid-template-columns: 1fr; gap: 2px; }
+  .modes { margin-left: 0; }
+}
+@media (max-width: 600px) {
+  .nav { gap: 10px; padding: 0 12px; } .brand .kj { display: none; }
+  .themes button { padding: 8px 7px; font-size: 12px; }
+  .search { padding: 6px 8px; } .search kbd { display: none; }
+  main { padding: 0 14px; }
+  .stats { grid-template-columns: 1fr; }
+  .seg svg { height: 62px; } .seg .small svg { height: 46px; } .seg .colon { gap: 14px; padding: 0 1px; } .seg .colon i { width: 6px; height: 6px; }
+  .stat .v { font-size: 46px; }
+  .syn-row { flex-direction: column; align-items: flex-start; }
+  .syn-row .bars { padding-left: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .rv { opacity: 1; transform: none; }
+}
 </style>
 </head>
 <body>
+<div class="scan"></div>
 
-<div id="boot" aria-hidden="true">
-  <div class="log" id="bootlog"></div>
-  <div class="big">SYSTEM ONLINE</div>
-  <div class="skip">[ CLICK OR PRESS ANY KEY TO SKIP ]</div>
-</div>
-
-<div class="hexbg"></div>
-<div class="scanlines"></div>
-<div class="vignette"></div>
-
-<header class="hud">
-  <div class="id"><i class="dot"></i><b>H.ROY</b><span style="color:var(--grey)">PILOT / XALPHANOS</span></div>
-  <nav>
-    <a href="#record"><span>01</span>RECORD</a>
-    <a href="#episodes"><span>02</span>EPISODES</a>
-    <a href="#magi"><span>03</span>SYSTEMS</a>
-    <a href="#training"><span>04</span>TRAINING</a>
-    <a href="#contact"><span>05</span>CONTACT</a>
+<!-- ============================== NAV ============================== -->
+<header class="nav">
+  <a class="brand" href="#top"><span class="kj">零壱号</span><span class="cond">H.ROY</span></a>
+  <nav class="links">
+    <a href="#deck">STATUS</a>
+    <a href="#episodes">EPISODES</a>
+    <a href="#magi">SYSTEMS</a>
+    <a href="#training">TRAINING</a>
+    <a href="#contact">CONTACT</a>
   </nav>
-  <div class="clock" id="clock">IST --:--:--</div>
+  <div class="spacer"></div>
+  <button class="search" id="openPal" aria-label="Search the site"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="t">Search site...</span><kbd>⌘K</kbd></button>
+  <div class="themes" role="group" aria-label="Theme">
+    <button data-t="original" class="on">Original</button>
+    <button data-t="modern">Modern</button>
+    <button data-t="mono">Mono</button>
+  </div>
 </header>
 
-<main>
+<main id="top">
 
-  <!-- ================= HERO ================= -->
-  <section class="hero" id="top">
+<!-- ============================== HERO ============================== -->
+<section class="hero">
+  <div class="titles rv">
+    <span class="kj">機械学習技師</span>
+    <span class="en">HRISIT ROY</span>
+  </div>
+  <p class="sub rv">
+    CS undergraduate at <b>Pondicherry University</b> and <b>IIT Madras</b>. I build
+    <b>real-time detection</b> on TensorRT, <b>retrieval &amp; RAG systems</b> and <b>FastAPI</b> backends,
+    and I report failure modes honestly instead of headline accuracy.
+  </p>
+  <div class="roles rv">
+    <span class="tagbox">Computer Vision</span><span class="tagbox">Retrieval · LLM</span><span class="tagbox">Backend · APIs</span><span class="tagbox">Data Science</span>
+  </div>
+  <div class="btns rv">
+    <a class="btn fill" href="#episodes">Episodes →</a>
+    <a class="btn" href="https://24f2006988.github.io/Resume/">Resume</a>
+    <a class="btn" href="https://github.com/24f2006988">GitHub</a>
+  </div>
+</section>
+
+<!-- ============================== COMMAND DECK ============================== -->
+<div class="panel deck rv" id="deck">
+  <span class="kj">統合戦術盤</span>
+  <span class="unit">PILOT XALPHANOS · <span style="color:var(--ok)">ACTIVE</span></span>
+  <div class="modes" role="group" aria-label="Alert mode">
+    <button data-m="standby" class="on">Standby</button>
+    <button data-m="blue">Pattern Blue</button>
+    <button data-m="critical">Critical</button>
+    <button data-m="berserk">Berserk 400%</button>
+  </div>
+  <button class="emerg" id="emerg">EMERGENCY</button>
+</div>
+
+<div class="grid two rv">
+  <!-- 7-segment clock -->
+  <div class="timer">
     <div>
-      <div class="warn">■ OPEN TO INTERNSHIPS ■ ML / DATA SCIENCE</div>
-      <h1 class="glitch">HRISIT<span class="l2">ROY</span></h1>
-      <div class="kata jp">リシット・ロイ</div>
-      <div class="role">Machine Learning Engineer — Computer Vision · Retrieval · Backend</div>
-      <p class="summary">
-        CS undergraduate at <b>Pondicherry University</b> and <b>IIT Madras</b>, building
-        <b>real-time detection &amp; tracking</b> with TensorRT, <b>retrieval and RAG systems</b>,
-        and <b>REST APIs</b> in FastAPI and Flask. I report evaluation metrics and failure modes honestly
-        &mdash; recall by target size, regressions, phantoms &mdash; rather than headline accuracy alone.
-      </p>
-      <div class="btns">
-        <a class="btn fill" href="#episodes">View Episodes ▶</a>
-        <a class="btn" href="https://24f2006988.github.io/Resume/">Resume File</a>
-        <a class="btn" href="https://github.com/24f2006988">GitHub</a>
+      <div class="seg" id="seg" role="img" aria-label="Local time in Puducherry"></div>
+      <div class="speed" id="speed">
+        <div>SLEEP</div><div>STUDY</div><div>BUILD</div><div>SHIP</div><div>HACKATHON</div>
       </div>
     </div>
+    <div class="sidebox">
+      <div class="pbox str"><span class="kj">求職中</span><small>OPEN TO WORK</small></div>
+      <div class="pbox mid"><span class="kj">インターン希望</span><small>SEEKING ML / DS INTERNSHIP</small></div>
+      <div class="pbox off"><span class="kj">就業中</span><small>EMPLOYED</small></div>
+    </div>
+    <div class="lbl"><span class="kj">現地時刻</span><span class="cond">LOCAL TIME · PUDUCHERRY · IST</span></div>
+  </div>
 
-    <aside class="panel status reveal">
-      <h3>PILOT STATUS <em>● ACTIVE</em></h3>
-      <dl>
-        <dt>DESIGNATION</dt><dd>HRISIT ROY</dd>
-        <dt>CALLSIGN</dt><dd>XALPHANOS</dd>
-        <dt>BASE</dt><dd>PUDUCHERRY, IN</dd>
-        <dt>UNIT</dt><dd>B.TECH CSE · 2024–28</dd>
-        <dt>ATTACHED</dt><dd>BS DATA SCI · IITM</dd>
-        <dt>LAST SORTIE</dt><dd>PROMPTWARS · 1ST</dd>
-        <dt>SEEKING</dt><dd class="g">ML / DS INTERNSHIP</dd>
-      </dl>
-      <div class="wave">
-        <span class="cap">SYNC WAVEFORM</span>
-        <svg viewBox="0 0 400 60" preserveAspectRatio="none">
-          <path d="M0 30 Q10 8 20 30 T40 30 T60 30 Q70 50 80 30 T100 30 Q105 4 110 30 T130 30 T150 30 Q160 52 170 30 T200 30 Q210 8 220 30 T240 30 T260 30 Q270 50 280 30 T300 30 Q305 4 310 30 T330 30 T350 30 Q360 52 370 30 T400 30" fill="none" stroke="#39ff7a" stroke-width="1.5"/>
-          <path d="M0 30 Q25 46 50 30 T100 30 T150 30 T200 30 Q225 46 250 30 T300 30 T350 30 T400 30" fill="none" stroke="#ff7a1a" stroke-width="1" opacity=".7"/>
-        </svg>
+  <!-- stat cards -->
+  <div class="grid stats">
+    <div class="panel stat">
+      <div class="top"><span class="k">Inference Latency</span><span class="kj">推論速度</span></div>
+      <div class="v c-ok">10.5<small>ms</small></div>
+      <div class="f">DetecSight · TensorRT FP16 · per frame</div>
+    </div>
+    <div class="panel stat">
+      <div class="top"><span class="k">Phantom Neutralization</span><span class="kj">中和率</span></div>
+      <div class="v c-acc">87.7%</div>
+      <div class="f">of 54,658 HUD phantoms removed</div>
+    </div>
+    <div class="panel stat">
+      <div class="top"><span class="k">Hostile Field</span><span class="badge">RANK: 154</span></div>
+      <div class="v c-ink">90K+</div>
+      <div class="f">Amazon ML Challenge 2026 // participants</div>
+    </div>
+    <div class="panel stat">
+      <div class="top"><span class="k">Test Coverage</span><span class="kj">網羅率</span></div>
+      <div class="v c-info">96%</div>
+      <div class="f">Shark Tank Sim · 201 tests · CI gated</div>
+    </div>
+  </div>
+</div>
+
+<div class="grid two rv">
+  <!-- synapse connectors: skills -->
+  <div class="panel">
+    <div class="phead">Synapse Connectors <span>//</span> <span class="kjs">神経接続</span> · <span id="syncount">00</span><a class="r" href="#magi">Detail ↗</a></div>
+    <div class="synapse">
+      <div class="syn-row"><div class="code">LNG-01<small>LANGUAGE</small></div><div class="bars">
+        <span class="bar"><span>Python</span></span><span class="bar"><span>TypeScript</span></span><span class="bar"><span>C++</span></span><span class="bar"><span>Java</span></span><span class="bar"><span>SQL</span></span><span class="bar"><span>JavaScript</span></span></div></div>
+      <div class="syn-row"><div class="code">CV-02<small>VISION</small></div><div class="bars">
+        <span class="bar r"><span>PyTorch</span></span><span class="bar r"><span>YOLO</span></span><span class="bar r"><span>TensorRT</span></span><span class="bar r"><span>OpenCV</span></span><span class="bar r"><span>TorchVision</span></span></div></div>
+      <div class="syn-row"><div class="code">LLM-03<small>RETRIEVAL</small></div><div class="bars">
+        <span class="bar o"><span>RAG</span></span><span class="bar o"><span>FAISS</span></span><span class="bar o"><span>BM25</span></span><span class="bar o"><span>Vertex AI</span></span><span class="bar o"><span>Ollama</span></span><span class="bar o"><span>Embeddings</span></span></div></div>
+      <div class="syn-row"><div class="code">API-04<small>BACKEND</small></div><div class="bars">
+        <span class="bar"><span>FastAPI</span></span><span class="bar"><span>Flask</span></span><span class="bar"><span>Next.js</span></span><span class="bar"><span>Node.js</span></span><span class="bar"><span>WebRTC</span></span><span class="bar"><span>Zod</span></span></div></div>
+      <div class="syn-row"><div class="code">DAT-05<small>DATA</small></div><div class="bars">
+        <span class="bar r"><span>Scikit-learn</span></span><span class="bar r"><span>Pandas</span></span><span class="bar r"><span>NumPy</span></span><span class="bar r"><span>PostgreSQL</span></span><span class="bar r"><span>SQLite</span></span></div></div>
+      <div class="syn-row"><div class="code">OPS-06<small>SHIPPING</small></div><div class="bars">
+        <span class="bar o"><span>Docker</span></span><span class="bar o"><span>GitHub Actions</span></span><span class="bar o"><span>pytest</span></span><span class="bar o"><span>GCP</span></span><span class="bar o"><span>Cloud Run</span></span><span class="bar o"><span>Linux</span></span></div></div>
+    </div>
+  </div>
+
+  <!-- A.T. field monitor: achievements -->
+  <div class="panel" id="record">
+    <div class="phead">Battle Record <span>//</span> <span class="kjs">戦闘記録</span><a class="r" href="#episodes">Episodes ↗</a></div>
+    <div class="hazard"><span class="kj">目標殲滅</span></div>
+    <div class="atf">
+      <svg viewBox="0 0 180 180" aria-hidden="true">
+        <polygon points="90,6 150,30 174,90 150,150 90,174 30,150 6,90 30,30" fill="none" stroke="var(--acc-dim)"/>
+        <polygon points="90,40 125,55 140,90 125,125 90,140 55,125 40,90 55,55" fill="none" stroke="var(--acc-dim)"/>
+        <line x1="90" y1="6" x2="90" y2="174" stroke="var(--acc-dim)"/><line x1="6" y1="90" x2="174" y2="90" stroke="var(--acc-dim)"/>
+        <polygon class="ring" points="90,6 150,30 174,90 150,150 90,174 30,150 6,90 30,30" stroke-width="2"/>
+        <polygon class="ring r2" points="90,6 150,30 174,90 150,150 90,174 30,150 6,90 30,30" stroke-width="2"/>
+        <polygon class="ring r3" points="90,6 150,30 174,90 150,150 90,174 30,150 6,90 30,30" stroke-width="2"/>
+        <circle cx="90" cy="90" r="5" fill="var(--alert)"/>
+        <text x="97" y="84" fill="var(--acc)" font-size="9" font-family="JetBrains Mono">A.T. FIELD</text>
+      </svg>
+      <div>
+        <div class="tgt"><span class="n">PromptWars × The Prompt Arena</span><span class="s win">1ST PLACE</span>
+          <span class="d">Oct 2026 · Pondicherry University · 8-hour Build With AI hackathon, won with Shark Tank Simulator</span></div>
+        <div class="tgt"><span class="n">Amazon ML Challenge 2026</span><span class="s ok">#154 / 90K+</span>
+          <span class="d">72-hour national ML hackathon on an Amazon dataset · team rank</span></div>
+        <div class="tgt"><span class="n">Smart India Hackathon</span><span class="s ok">R1 CLEARED</span>
+          <span class="d">National hackathon · project continues solo as DetecSight</span></div>
       </div>
-    </aside>
-  </section>
-
-  <div class="stripe"></div>
-
-  <!-- ================= ACHIEVEMENTS ================= -->
-  <section id="record">
-    <div class="sec-head reveal">
-      <div class="num">01</div>
-      <h2 class="glitch">BATTLE RECORD</h2>
-      <div class="sub"><span class="label">Achievements</span><span class="jp">戦闘記録</span></div>
     </div>
-    <div class="records">
-      <article class="panel record win reveal">
-        <div class="tag"><span>TARGET DEFEATED</span><span>OCT 2026</span></div>
-        <div class="big">1ST<small>PLACE</small></div>
-        <h4>PromptWars × The Prompt Arena</h4>
-        <p>8-hour Build With AI hackathon at Pondicherry University. Won with <b>Shark Tank Simulator</b>, deployed live on Cloud Run.</p>
-      </article>
-      <article class="panel record reveal">
-        <div class="tag"><span>NATIONAL</span><span>72 HRS</span></div>
-        <div class="big">#154<small>/ 90,000+</small></div>
-        <h4>Amazon ML Challenge 2026</h4>
-        <p>Team rank in a 72-hour national machine-learning hackathon on an Amazon dataset.</p>
-      </article>
-      <article class="panel record reveal">
-        <div class="tag"><span>ROUND 1 CLEARED</span><span>SIH</span></div>
-        <div class="big">R1<small>CLEARED</small></div>
-        <h4>Smart India Hackathon</h4>
-        <p>National hackathon. The project continues solo as <b>DetecSight</b>, real-time person detection for drones.</p>
-      </article>
-    </div>
-  </section>
+  </div>
+</div>
 
-  <!-- ================= PROJECTS ================= -->
-  <section id="episodes">
-    <div class="sec-head reveal">
-      <div class="num">02</div>
-      <h2 class="glitch">EPISODES</h2>
-      <div class="sub"><span class="label">Projects</span><span class="jp">作戦記録</span></div>
-    </div>
+<!-- ============================== EPISODES ============================== -->
+<section class="sec" id="episodes">
+  <div class="shead rv"><span class="num">01</span><h2>EPISODES</h2><span class="kj">作戦記録</span><span class="note">Projects · 4 files</span></div>
 
-    <article class="panel episode reveal">
-      <div class="card">
-        <div>
-          <div class="ep">EPISODE:<b>01</b></div>
-          <div class="t glitch"><a href="https://github.com/24f2006988/Detecsight">DETEC&shy;SIGHT</a></div>
-          <div class="jp">見えない人を探せ</div>
-        </div>
-        <div class="meta">SIH PROJECT · CONTINUED SOLO<br><span class="flag">● IN PROGRESS</span> · 2026 – PRESENT</div>
+  <article class="panel ep rv">
+    <div class="phead"><span class="epn">EP:01</span> Real-time person detection <span>//</span> <span class="kjs">人物検出</span><a class="r" href="https://github.com/24f2006988/Detecsight">Source ↗</a></div>
+    <div class="ep-body">
+      <div class="ep-card">
+        <div class="t"><a href="https://github.com/24f2006988/Detecsight">DetecSight</a></div>
+        <div class="kj">見えない人を探せ</div>
+        <div class="tagline">For drone &amp; helmet cameras. Started at Smart India Hackathon, now continued solo.</div>
+        <div class="meta"><span class="tagbox" style="color:var(--ok);border-color:var(--ok)">● Active</span><span class="tagbox">2026 – Present</span></div>
       </div>
-      <div class="body">
-        <p class="tagline">Real-time person detection for drone &amp; helmet cameras</p>
+      <div class="ep-main">
         <div class="readouts">
-          <div class="readout"><div class="v">~10.5 ms</div><div class="k">per frame · TRT FP16</div></div>
-          <div class="readout"><div class="v">0.706</div><div class="k">personnel mAP50</div></div>
-          <div class="readout"><div class="v">−87.7%</div><div class="k">phantom boxes</div></div>
-          <div class="readout"><div class="v">22</div><div class="k">property tests</div></div>
+          <div class="ro"><div class="v c-ok">~10.5ms</div><div class="k">per frame · FP16</div></div>
+          <div class="ro"><div class="v c-acc">0.706</div><div class="k">personnel mAP50</div></div>
+          <div class="ro"><div class="v" style="color:var(--alert)">−87.7%</div><div class="k">phantom boxes</div></div>
+          <div class="ro"><div class="v c-info">0.940</div><div class="k">recall &gt;96 px</div></div>
         </div>
         <ul>
-          <li><b>Built</b> a detection and tracking service on YOLO26, trained over VisDrone, WiderPerson, AerialPerson and SARD, exported to TensorRT FP16 and served over FastAPI REST, WebSocket and WebRTC with per-feed trackers. Recall reported by target size: 0.940 above 96 px, 0.187 below 16 px.</li>
+          <li><b>Built</b> a detection and tracking service on YOLO26, trained over VisDrone, WiderPerson, AerialPerson and SARD, exported to TensorRT FP16 and served over FastAPI REST, WebSocket and WebRTC with per-feed trackers. Recall is reported by target size: 0.940 above 96 px, 0.187 below 16 px.</li>
           <li><b>Traced</b> 54,658 phantom vehicle boxes to an FPV HUD overlay rather than a data gap, then wrote a filter that drops screen-fixed boxes while camera-motion compensation shows the scene moving. The control clip was unchanged.</li>
-          <li><b>Gated</b> checkpoint promotion on a regression script instead of headline mAP. That retired a drone-specialised model and rejected INT8 (−4 pt mAP50 for 2.7 ms). Thresholds are set on F2; CI on GitHub Actions; shipped as a Docker image.</li>
+          <li><b>Gated</b> checkpoint promotion on a regression script instead of headline mAP. That retired a drone-specialised model and rejected INT8 (−4 pt mAP50 for 2.7 ms). Thresholds set on F2; 22 property tests in CI; Docker image.</li>
         </ul>
         <div class="chips"><span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">YOLO26</span><span class="chip">TensorRT</span><span class="chip">OpenCV</span><span class="chip">FastAPI</span><span class="chip">WebRTC (aiortc)</span><span class="chip">pytest</span><span class="chip">GitHub Actions</span><span class="chip">Docker</span></div>
       </div>
-    </article>
+    </div>
+  </article>
 
-    <article class="panel episode reveal">
-      <div class="card">
-        <div>
-          <div class="ep">EPISODE:<b>02</b></div>
-          <div class="t glitch"><a href="https://github.com/24f2006988/shark-tank-simulator">SHARK TANK SIMULATOR</a></div>
-          <div class="jp">四人の投資家</div>
-        </div>
-        <div class="meta">PROMPTWARS 2026<br><span class="flag" style="color:var(--red)">★ 1ST PLACE</span> · OCT 2026</div>
+  <article class="panel ep rv">
+    <div class="phead"><span class="epn">EP:02</span> AI investor panel <span>//</span> <span class="kjs">投資家会議</span><a class="r" href="https://github.com/24f2006988/shark-tank-simulator">Source ↗</a></div>
+    <div class="ep-body">
+      <div class="ep-card">
+        <div class="t"><a href="https://github.com/24f2006988/shark-tank-simulator">Shark Tank Simulator</a></div>
+        <div class="kj">四人の投資家</div>
+        <div class="tagline">Pitch practice against four AI investors. Built and deployed in eight hours.</div>
+        <div class="meta"><span class="tagbox" style="color:#000;background:var(--alert);border-color:var(--alert)">★ 1st Place</span><span class="tagbox">PromptWars · Oct 2026</span></div>
       </div>
-      <div class="body">
-        <p class="tagline">AI investor panel for pitch practice</p>
+      <div class="ep-main">
         <div class="readouts">
-          <div class="readout"><div class="v">8 hrs</div><div class="k">idea → Cloud Run</div></div>
-          <div class="readout"><div class="v">201</div><div class="k">tests</div></div>
-          <div class="readout"><div class="v">96%</div><div class="k">coverage</div></div>
-          <div class="readout"><div class="v">~3 s</div><div class="k">per turn, live</div></div>
+          <div class="ro"><div class="v c-acc">8 hrs</div><div class="k">idea → Cloud Run</div></div>
+          <div class="ro"><div class="v c-ok">201</div><div class="k">tests</div></div>
+          <div class="ro"><div class="v c-info">96%</div><div class="k">coverage</div></div>
+          <div class="ro"><div class="v c-ink">~3 s</div><div class="k">per turn, live</div></div>
         </div>
         <ul>
           <li><b>Built</b> a multi-turn pitch simulator with four AI investors who follow up on vague answers, walk out, make negotiable offers and rewrite your pitch in a debrief.</li>
@@ -432,189 +548,202 @@
         </ul>
         <div class="chips"><span class="chip">Next.js 16</span><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Tailwind</span><span class="chip">Zod</span><span class="chip">Gemini · Vertex AI</span><span class="chip">Cloud Run</span><span class="chip">Secret Manager</span><span class="chip">Vitest</span><span class="chip">Docker</span></div>
       </div>
-    </article>
+    </div>
+  </article>
 
-    <article class="panel episode reveal">
-      <div class="card">
-        <div>
-          <div class="ep">EPISODE:<b>03</b></div>
-          <div class="t glitch"><a href="https://github.com/24f2006988/sumigaki">SUMIGAKI</a></div>
-          <div class="jp">墨書き</div>
-        </div>
-        <div class="meta">SELF PROJECT · OPEN SOURCE<br><span class="flag">● 2026</span></div>
-      </div>
-      <div class="body">
-        <p class="tagline">Open-source math &amp; code notebook with on-demand AI</p>
+  <div class="grid two">
+    <article class="panel ep rv" style="margin:0">
+      <div class="phead"><span class="epn">EP:03</span> Math &amp; code notebook <span>//</span> <span class="kjs">墨書き</span><a class="r" href="https://github.com/24f2006988/sumigaki">Source ↗</a></div>
+      <div class="ep-main">
+        <div class="ep-head"><div class="t"><a href="https://github.com/24f2006988/sumigaki">Sumigaki</a></div><div class="tagline">Open source, 2026. LaTeX math, sandboxed Python and on-demand AI, in plain Markdown.</div></div>
         <div class="readouts">
-          <div class="readout"><div class="v">4</div><div class="k">AI providers · 1 SSE API</div></div>
-          <div class="readout"><div class="v">1 → 1</div><div class="k">paragraph edit → diff</div></div>
-          <div class="readout"><div class="v">.md</div><div class="k">Obsidian-compatible</div></div>
+          <div class="ro"><div class="v c-acc">4</div><div class="k">AI providers · 1 SSE API</div></div>
+          <div class="ro"><div class="v c-ok">1→1</div><div class="k">paragraph edit → diff</div></div>
         </div>
         <ul>
-          <li><b>Built</b> a browser notebook with LaTeX math, sandboxed Python (Pyodide) blocks, graphing and stylus sketching. The AI answers inline only when asked, and notes stay plain Markdown.</li>
-          <li><b>Wrote a lossless Markdown layer</b> where a one-paragraph edit produces a one-paragraph diff, with atomic saves, plus one streaming interface over four AI providers, local models included.</li>
+          <li><b>Built</b> a browser notebook with LaTeX math, sandboxed Python (Pyodide), graphing and stylus sketching; the AI answers inline only when asked. Obsidian-compatible.</li>
+          <li><b>Wrote a lossless Markdown layer</b> with atomic saves, plus one streaming interface over four AI providers, local models included.</li>
         </ul>
-        <div class="chips"><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">Vite</span><span class="chip">CodeMirror 6</span><span class="chip">MathLive</span><span class="chip">Pyodide</span><span class="chip">SSE</span><span class="chip">Docker</span></div>
+        <div class="chips"><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">Vite</span><span class="chip">CodeMirror 6</span><span class="chip">MathLive</span><span class="chip">Pyodide</span><span class="chip">SSE</span></div>
       </div>
     </article>
-
-    <article class="panel episode reveal">
-      <div class="card">
-        <div>
-          <div class="ep">EPISODE:<b>04</b></div>
-          <div class="t glitch"><a href="https://github.com/24f2006988/fjordproof">FJORD&shy;PROOF</a></div>
-          <div class="jp">証拠を示せ</div>
-        </div>
-        <div class="meta">SIGNALPOST CHALLENGE<br><span class="flag">● OCT 2026</span></div>
-      </div>
-      <div class="body">
-        <p class="tagline">Evidence-backed company research agent</p>
+    <article class="panel ep rv" style="margin:0">
+      <div class="phead"><span class="epn">EP:04</span> Research agent <span>//</span> <span class="kjs">証拠</span><a class="r" href="https://github.com/24f2006988/fjordproof">Source ↗</a></div>
+      <div class="ep-main">
+        <div class="ep-head"><div class="t"><a href="https://github.com/24f2006988/fjordproof">FjordProof</a></div><div class="tagline">Signalpost challenge, Oct 2026. Evidence-backed company research.</div></div>
         <div class="readouts">
-          <div class="readout"><div class="v">$0</div><div class="k">per run · no paid API</div></div>
-          <div class="readout"><div class="v">106</div><div class="k">tests</div></div>
+          <div class="ro"><div class="v c-ok">$0</div><div class="k">per run · no paid API</div></div>
+          <div class="ro"><div class="v c-info">106</div><div class="k">tests</div></div>
         </div>
         <ul>
-          <li><b>Extended</b> a Norwegian company-profiling agent with website discovery that publishes a site <b>only on hard proof of the exact entity</b>: its organisation number or registered address on the site's own pages.</li>
+          <li><b>Extended</b> a Norwegian company-profiling agent with website discovery that publishes a site only on hard proof of the exact entity: its organisation number or registered address on the site's own pages.</li>
         </ul>
         <div class="chips"><span class="chip">Python</span><span class="chip">Web crawling</span><span class="chip">pytest</span></div>
       </div>
     </article>
-  </section>
+  </div>
+</section>
 
-  <div class="stripe red"></div>
+<!-- ============================== MAGI ============================== -->
+<section class="sec" id="magi">
+  <div class="shead rv"><span class="num">02</span><h2>MAGI SYSTEM</h2><span class="kj">技能構成</span><span class="note">Skills · 3 cores</span></div>
+  <div class="magi rv">
+    <div class="panel mu"><div class="phead">Melchior-1 <span>//</span> ML<span class="v">承認</span></div>
+      <div class="desc">Scikit-learn pipelines, cross-validation, regression, random forest, gradient boosting, isolation forest, K-Means, PCA. PyTorch, custom Dataset &amp; DataLoader, YOLO fine-tuning, TensorRT export. Evaluated with F1, ROC-AUC, MAE, R², mAP and size-stratified recall.</div></div>
+    <div class="panel mu"><div class="phead">Balthasar-2 <span>//</span> Backend<span class="v">承認</span></div>
+      <div class="desc">FastAPI, Flask, Next.js, Node.js, Pydantic, Zod, Uvicorn. REST design, WebSocket &amp; WebRTC streaming, async, session auth &amp; RBAC. PostgreSQL, SQLite, SQLAlchemy. Docker, GitHub Actions, GCP, Cloud Run.</div></div>
+    <div class="panel mu"><div class="phead">Casper-3 <span>//</span> Retrieval<span class="v">承認</span></div>
+      <div class="desc">RAG pipelines, dense embeddings, BM25, hybrid score fusion, FAISS, chunking strategies, sentence-transformers. Structured LLM output with Gemini on Vertex AI, prompt-injection defence, Ollama. Measured with hit@k and MRR.</div></div>
+  </div>
+  <div class="verdict rv">■ 3 / 3 CORES IN AGREEMENT — 可決 — DEPLOYMENT APPROVED ■</div>
+</section>
 
-  <!-- ================= SKILLS ================= -->
-  <section id="magi">
-    <div class="sec-head reveal">
-      <div class="num">03</div>
-      <h2 class="glitch">MAGI SYSTEM</h2>
-      <div class="sub"><span class="label">Skills</span><span class="jp">技能構成</span></div>
-    </div>
+<!-- ============================== TRAINING ============================== -->
+<section class="sec" id="training">
+  <div class="shead rv"><span class="num">03</span><h2>TRAINING LOG</h2><span class="kj">訓練記録</span><span class="note">Education · Certifications</span></div>
+  <div class="grid two edu rv">
+    <div class="panel"><div class="phead">Pondicherry University <span>//</span> <span class="kjs">工学士</span><span class="r">2024 – 2028</span></div>
+      <div class="body"><h3>B.Tech · Computer Science &amp; Engineering</h3><div class="deg">Puducherry, India</div>
+        <div class="gauge"><div class="track" data-v="8.33"></div><div class="lab"><span>CGPA</span><b>8.33 / 10</b></div></div></div></div>
+    <div class="panel"><div class="phead">IIT Madras <span>//</span> <span class="kjs">データ科学</span><span class="r">2024 – Present</span></div>
+      <div class="body"><h3>BS · Data Science &amp; Applications</h3><div class="deg">Online degree programme · Diploma level</div>
+        <div class="gauge"><div class="track" data-v="8.25"></div><div class="lab"><span>CGPA</span><b>8.25 / 10</b></div></div></div></div>
+  </div>
+  <div class="panel certs rv">
+    <div class="phead">Certifications <span>//</span> <span class="kjs">認定</span></div>
+    <div class="row"><div class="who">IBM · COURSERA</div><div class="d"><a href="https://coursera.org/share/7452333decb22f359557335d4036ea99">IBM AI Engineering Professional Certificate</a> — 13 courses, 2026. ML with Python; deep learning with Keras, TensorFlow &amp; PyTorch; generative AI &amp; LLMs (transformers, fine-tuning, RAG, LangChain); capstone.</div></div>
+    <div class="row"><div class="who">IIT MADRAS</div><div class="d">Mathematical Foundations of ML · Deploying ML Apps with GCP · Interactive Dashboards with Power BI · Git &amp; GitHub Hands-on</div></div>
+    <div class="row"><div class="who">COURSERA · KAGGLE</div><div class="d">Introduction to Data Analytics · Introduction to Software Engineering · Kaggle Intro to ML · Pandas</div></div>
+  </div>
+</section>
 
-    <div class="magi reveal">
-      <div class="unit">
-        <div class="n">MELCHIOR<small>· ML</small></div><div class="v">承認</div>
-        <ul><li>PyTorch</li><li>Scikit-learn</li><li>YOLO training</li><li>TensorRT FP16</li><li>OpenCV</li><li>CNNs</li></ul>
-      </div>
-      <div class="unit">
-        <div class="n">BALTHASAR<small>· BACKEND</small></div><div class="v">承認</div>
-        <ul><li>FastAPI</li><li>Flask</li><li>Next.js</li><li>Node.js</li><li>WebSocket / WebRTC</li><li>Docker</li></ul>
-      </div>
-      <div class="unit">
-        <div class="n">CASPER<small>· RETRIEVAL</small></div><div class="v">承認</div>
-        <ul><li>RAG</li><li>FAISS</li><li>BM25 + dense</li><li>Vertex AI</li><li>Ollama</li><li>hit@k · MRR</li></ul>
-      </div>
-    </div>
-    <div class="magi-verdict">■ 3 / 3 UNITS IN AGREEMENT — DEPLOYMENT APPROVED ■</div>
-
-    <div class="modules">
-      <div class="panel module reveal"><h4>Languages <span>LNG-01</span></h4><p>Python, TypeScript, C++, Java, JavaScript, SQL, HTML, CSS</p></div>
-      <div class="panel module reveal"><h4>Backend &amp; APIs <span>API-02</span></h4><p>FastAPI, Flask, Next.js, Node.js, Zod, Pydantic, Uvicorn, REST design, WebSocket &amp; WebRTC streaming, async, session auth &amp; RBAC</p></div>
-      <div class="panel module reveal"><h4>Machine Learning <span>ML-03</span></h4><p>Scikit-learn pipelines, cross-validation, linear &amp; logistic regression, random forest, gradient boosting, isolation forest, K-Means, PCA; F1, ROC-AUC, MAE, MSE, R²</p></div>
-      <div class="panel module reveal"><h4>Retrieval &amp; LLM <span>LLM-04</span></h4><p>RAG pipelines, dense embeddings, BM25, hybrid score fusion, FAISS, chunking, structured LLM output (Gemini, Vertex AI), prompt-injection defence, sentence-transformers</p></div>
-      <div class="panel module reveal"><h4>Deep Learning <span>DL-05</span></h4><p>PyTorch, TorchVision, custom Dataset &amp; DataLoader, Ultralytics YOLO fine-tuning, TensorRT export, mAP and size-stratified recall</p></div>
-      <div class="panel module reveal"><h4>Data &amp; Tooling <span>OPS-06</span></h4><p>PostgreSQL, SQLite, SQLAlchemy, Pandas, NumPy, ETL, feature engineering; Git, Linux, pytest, GitHub Actions, Ruff, GCP, Power BI, Hugging Face Spaces</p></div>
-    </div>
-  </section>
-
-  <!-- ================= EDUCATION ================= -->
-  <section id="training">
-    <div class="sec-head reveal">
-      <div class="num">04</div>
-      <h2 class="glitch">TRAINING LOG</h2>
-      <div class="sub"><span class="label">Education &amp; Certifications</span><span class="jp">訓練記録</span></div>
-    </div>
-
-    <div class="edu">
-      <div class="panel reveal">
-        <div class="yr">2024 – 2028 · PUDUCHERRY</div>
-        <h4>Pondicherry University</h4>
-        <div class="deg">B.Tech in Computer Science &amp; Engineering</div>
-        <div class="gauge"><div class="bar"><i data-w="83.3"></i></div><div class="lab"><span>CGPA</span><b>8.33 / 10</b></div></div>
-      </div>
-      <div class="panel reveal">
-        <div class="yr">2024 – PRESENT · ONLINE DEGREE</div>
-        <h4>IIT Madras</h4>
-        <div class="deg">BS in Data Science and Applications — Diploma Level</div>
-        <div class="gauge"><div class="bar"><i data-w="82.5"></i></div><div class="lab"><span>CGPA</span><b>8.25 / 10</b></div></div>
-      </div>
-    </div>
-
-    <div class="panel certs reveal">
-      <div class="cert"><div class="who">IBM · COURSERA</div><div><a href="https://coursera.org/share/7452333decb22f359557335d4036ea99">IBM AI Engineering Professional Certificate</a> <span class="d">— 13 courses, 2026. ML with Python; deep learning with Keras, TensorFlow &amp; PyTorch; generative AI &amp; LLMs (transformers, fine-tuning, RAG, LangChain); capstone.</span></div></div>
-      <div class="cert"><div class="who">IIT MADRAS</div><div class="d">Mathematical Foundations of ML · Deploying ML Apps with GCP · Interactive Dashboards with Power BI · Git &amp; GitHub Hands-on</div></div>
-      <div class="cert"><div class="who">COURSERA · KAGGLE</div><div class="d">Introduction to Data Analytics · Introduction to Software Engineering · Kaggle Intro to ML · Pandas</div></div>
-    </div>
-  </section>
-
-  <div class="stripe"></div>
-
-  <!-- ================= CONTACT ================= -->
-  <section id="contact" class="contact">
-    <div class="label reveal">05 — Establish contact</div>
-    <div class="call glitch reveal">LET'S <span>SYNC</span></div>
-    <div class="jp reveal">通信回線を開け</div>
-    <div class="lines reveal">
-      <a href="mailto:hrisitroy4@gmail.com"><small>EMAIL</small><span>hrisitroy4@gmail.com</span></a>
-      <a href="https://www.linkedin.com/in/hrisit-roy-93aa56413/"><small>LINKEDIN</small><span>hrisit-roy</span></a>
-      <a href="https://github.com/24f2006988"><small>GITHUB</small><span>24f2006988</span></a>
-      <a href="https://leetcode.com/u/xalphanos/"><small>LEETCODE</small><span>xalphanos</span></a>
-      <a href="https://24f2006988.github.io/Resume/"><small>DOSSIER</small><span>Full resume ▶</span></a>
-    </div>
-  </section>
+<!-- ============================== CONTACT ============================== -->
+<section class="contact" id="contact">
+  <div class="kj rv">通信回線を開け</div>
+  <div class="en rv">ESTABLISH CONTACT</div>
+  <div class="lines rv">
+    <a href="mailto:hrisitroy4@gmail.com"><small>EMAIL</small><span>hrisitroy4@gmail.com</span></a>
+    <a href="https://www.linkedin.com/in/hrisit-roy-93aa56413/"><small>LINKEDIN</small><span>hrisit-roy ↗</span></a>
+    <a href="https://github.com/24f2006988"><small>GITHUB</small><span>24f2006988 ↗</span></a>
+    <a href="https://leetcode.com/u/xalphanos/"><small>LEETCODE</small><span>xalphanos ↗</span></a>
+    <a href="https://24f2006988.github.io/Resume/"><small>DOSSIER</small><span>Full resume ↗</span></a>
+  </div>
+</section>
 </main>
 
-<footer>
-  <span><b>©</b> <span id="yr">2026</span> HRISIT ROY</span>
-  <span>PUDUCHERRY · INDIA · <b>●</b> ALL SYSTEMS NOMINAL</span>
-</footer>
+<footer><span><b>©</b> <span id="yr">2026</span> HRISIT ROY</span><span>PUDUCHERRY · INDIA · <b>●</b> ALL SYSTEMS NOMINAL</span></footer>
+
+<!-- emergency overlay -->
+<div id="alarm" role="alertdialog" aria-label="Emergency">
+  <div class="box">
+    <div class="stripes"></div>
+    <div class="kj">緊急事態</div>
+    <div class="cond">RECRUITER DETECTED</div>
+    <p>Pilot available for ML / data science internships.</p>
+    <div class="btns"><a class="btn fill" href="mailto:hrisitroy4@gmail.com">Make contact</a><button class="btn" id="calm">Stand down</button></div>
+  </div>
+</div>
+
+<!-- command palette -->
+<div id="pal">
+  <div class="box"><input id="palIn" placeholder="Jump to… (↑ ↓ enter)" autocomplete="off" aria-label="Search"><ul id="palList"></ul></div>
+</div>
 
 <script>
-  // boot sequence
-  (function () {
-    const boot = document.getElementById('boot');
-    const log = document.getElementById('bootlog');
-    if (sessionStorage.getItem('booted') || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      boot.classList.add('done'); return;
-    }
-    const lines = [
-      ['INITIALIZING PILOT PROFILE ........', ' OK'],
-      ['LOADING NEURAL WEIGHTS ............', ' OK'],
-      ['TENSORRT ENGINE · FP16 ............', ' OK'],
-      ['RETRIEVAL INDEX ...................', ' OK'],
-      ['MAGI CONSENSUS ....................', ' 3/3'],
-      ['SYNCHRONIZATION ...................', ' STABLE'],
-    ];
-    let i = 0;
-    const t = setInterval(() => {
-      if (i >= lines.length) { clearInterval(t); return; }
-      log.innerHTML += lines[i][0] + '<span class="ok">' + lines[i][1] + '</span>\n';
-      i++;
-    }, 210);
-    const end = () => { boot.classList.add('done'); sessionStorage.setItem('booted', 1); };
-    setTimeout(end, 2600);
-    boot.addEventListener('click', end);
-    addEventListener('keydown', end, { once: true });
-  })();
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
 
-  // clock (IST)
-  const clock = document.getElementById('clock');
+  /* ---- themes & modes ---- */
+  const setTheme = t => { root.dataset.theme = t; $$('.themes button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); try { localStorage.setItem('theme', t); } catch (e) {} };
+  const setMode = m => { root.dataset.mode = m; $$('.modes button').forEach(b => b.classList.toggle('on', b.dataset.m === m)); };
+  $$('.themes button').forEach(b => b.onclick = () => setTheme(b.dataset.t));
+  $$('.modes button').forEach(b => b.onclick = () => setMode(b.dataset.m));
+  try { setTheme(localStorage.getItem('theme') || 'original'); } catch (e) {}
+
+  /* ---- emergency ---- */
+  $('#emerg').onclick = () => { document.body.classList.add('emergency'); setMode('critical'); };
+  $('#calm').onclick = () => { document.body.classList.remove('emergency'); setMode('standby'); };
+
+  /* ---- 7-segment clock ---- */
+  const P = {
+    a: '10,2 50,2 42,10 18,10', b: '52,6 52,46 46,42 46,14', c: '52,54 52,94 46,86 46,58',
+    d: '18,90 42,90 50,98 10,98', e: '8,54 14,58 14,86 8,94', f: '8,6 14,14 14,42 8,46',
+    g: '12,50 18,46 42,46 48,50 42,54 18,54'
+  };
+  const D = ['abcdef', 'bc', 'abdeg', 'abcdg', 'bcfg', 'acdfg', 'acdefg', 'abc', 'abcdefg', 'abcdfg'];
+  const digit = cls => `<span class="${cls || ''}"><svg viewBox="0 0 60 100">${Object.entries(P).map(([k, p]) => `<polygon data-s="${k}" points="${p}"/>`).join('')}</svg></span>`;
+  const colon = '<span class="colon"><i></i><i></i></span>';
+  const seg = $('#seg');
+  seg.innerHTML = digit() + digit() + colon + digit() + digit() + colon + digit('small') + digit('small');
+  const digs = $$('svg', seg), speed = $$('#speed div');
   const tick = () => {
-    clock.textContent = 'IST ' + new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12: false });
+    const s = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12: false }).replace(/\D/g, '');
+    [...s].forEach((ch, i) => $$('polygon', digs[i]).forEach(p => p.classList.toggle('on', D[+ch].includes(p.dataset.s))));
+    const h = +s.slice(0, 2);
+    const idx = h < 7 ? 0 : h < 11 ? 1 : h < 17 ? 2 : h < 21 ? 3 : 4;
+    speed.forEach((d, i) => d.classList.toggle('on', i === idx));
   };
   tick(); setInterval(tick, 1000);
-  document.getElementById('yr').textContent = new Date().getFullYear();
 
-  // reveal on scroll + gauges
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add('in');
-      e.target.querySelectorAll('.bar i').forEach((b) => (b.style.width = b.dataset.w + '%'));
-      io.unobserve(e.target);
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  /* ---- misc ---- */
+  $('#yr').textContent = new Date().getFullYear();
+  $('#syncount').textContent = $$('.synapse .bar').length + ' LINKS';
+  $$('.gauge .track').forEach(t => { const on = Math.round(+t.dataset.v * 4); t.innerHTML = Array.from({ length: 40 }, (_, i) => `<i${i < on ? ' class="on"' : ''}></i>`).join(''); });
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .06 });
+  $$('.rv').forEach(el => io.observe(el));
+
+  const navIo = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) $$('.links a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  ['deck', 'episodes', 'magi', 'training', 'contact'].forEach(id => navIo.observe(document.getElementById(id)));
+
+  /* ---- command palette ---- */
+  const items = [
+    ['Status deck', 'SECTION', '#deck'], ['Battle record', 'SECTION', '#record'], ['Episodes — projects', 'SECTION', '#episodes'],
+    ['MAGI system — skills', 'SECTION', '#magi'], ['Training log — education', 'SECTION', '#training'], ['Contact', 'SECTION', '#contact'],
+    ['DetecSight', 'REPO', 'https://github.com/24f2006988/Detecsight'], ['Shark Tank Simulator', 'REPO', 'https://github.com/24f2006988/shark-tank-simulator'],
+    ['Sumigaki', 'REPO', 'https://github.com/24f2006988/sumigaki'], ['FjordProof', 'REPO', 'https://github.com/24f2006988/fjordproof'],
+    ['Resume', 'LINK', 'https://24f2006988.github.io/Resume/'], ['GitHub', 'LINK', 'https://github.com/24f2006988'],
+    ['LinkedIn', 'LINK', 'https://www.linkedin.com/in/hrisit-roy-93aa56413/'], ['LeetCode', 'LINK', 'https://leetcode.com/u/xalphanos/'],
+    ['Email', 'LINK', 'mailto:hrisitroy4@gmail.com'],
+    ['Theme: Original', 'THEME', 't:original'], ['Theme: Modern', 'THEME', 't:modern'], ['Theme: Mono', 'THEME', 't:mono'],
+    ['Emergency', 'MODE', 'emergency'],
+  ];
+  const pal = $('#pal'), inp = $('#palIn'), list = $('#palList');
+  let shown = [], sel = 0;
+  const render = () => {
+    const q = inp.value.toLowerCase();
+    shown = items.filter(i => (i[0] + ' ' + i[1]).toLowerCase().includes(q));
+    sel = Math.min(sel, Math.max(shown.length - 1, 0));
+    list.innerHTML = shown.map((i, n) => `<li class="${n === sel ? 'sel' : ''}" data-n="${n}">${i[0]}<small>${i[1]}</small></li>`).join('') || '<li>No match</li>';
+  };
+  const open = () => { pal.classList.add('open'); inp.value = ''; sel = 0; render(); inp.focus(); };
+  const close = () => pal.classList.remove('open');
+  const go = it => {
+    if (!it) return; close(); const t = it[2];
+    if (t.startsWith('t:')) setTheme(t.slice(2));
+    else if (t === 'emergency') $('#emerg').click();
+    else if (t.startsWith('#')) document.querySelector(t).scrollIntoView({ behavior: 'smooth' });
+    else if (t.startsWith('mailto')) location.href = t;
+    else window.open(t, '_blank', 'noopener');
+  };
+  $('#openPal').onclick = open;
+  pal.onclick = e => { if (e.target === pal) close(); };
+  list.onclick = e => { const li = e.target.closest('li[data-n]'); if (li) go(shown[+li.dataset.n]); };
+  inp.oninput = () => { sel = 0; render(); };
+  addEventListener('keydown', e => {
+    const isOpen = pal.classList.contains('open');
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); isOpen ? close() : open(); return; }
+    if (e.key === '/' && !isOpen && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); open(); return; }
+    if (e.key === 'Escape') { close(); if (document.body.classList.contains('emergency')) $('#calm').click(); return; }
+    if (!isOpen) return;
+    if (e.key === 'ArrowDown') { sel = Math.min(sel + 1, shown.length - 1); render(); e.preventDefault(); }
+    if (e.key === 'ArrowUp') { sel = Math.max(sel - 1, 0); render(); e.preventDefault(); }
+    if (e.key === 'Enter') go(shown[sel]);
+  });
+})();
 </script>
 </body>
 </html>
